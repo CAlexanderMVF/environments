@@ -1,0 +1,170 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "palette": {
+    "magenta": "#bb9af7",
+    "blue": "#7aa2f7",
+    "cyan": "#7dcfff",
+    "green": "#9ece6a",
+    "yellow": "#e0af68",
+    "red": "#f7768e",
+    "text": "#c0caf5",
+    "subtext": "#a9b1d6",
+    "comment": "#565f89",
+    "pill": "#24283b",
+    "tint_user": "#343a55",
+    "tint_git": "#2a2e44",
+    "tint_shell": "#20233a",
+    "celeste": "#b4f9f8",
+    "connector": "#3b4261"
+  },
+  "blocks": [
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "background": "p:tint_user",
+          "foreground": "p:subtext",
+          "style": "diamond",
+          "template": " {{ .UserName }} ",
+          "type": "session",
+          "leading_diamond": "<p:connector,transparent>\u256d\u2500</> "
+        },
+        {
+          "background": "p:tint_git",
+          "foreground": "p:cyan",
+          "options": {
+            "branch_icon": "\ue725 ",
+            "fetch_status": true,
+            "fetch_upstream_icon": true
+          },
+          "style": "diamond",
+          "template": " {{ .UpstreamIcon }}{{ .HEAD }} ",
+          "type": "git",
+          "foreground_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}p:red{{ end }}",
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}p:yellow{{ end }}",
+            "{{ if gt .Ahead 0 }}p:blue{{ end }}",
+            "{{ if gt .Behind 0 }}p:celeste{{ end }}",
+            "{{ if or (eq .Ref \"main\") (eq .Ref \"master\") }}p:subtext{{ end }}",
+            "{{ if .Upstream }}p:green{{ end }}"
+          ],
+          "leading_diamond": "<p:comment,transparent> </>"
+        },
+        {
+          "background": "p:tint_shell",
+          "foreground": "p:magenta",
+          "style": "diamond",
+          "template": " \uf120 {{ .Name }} ",
+          "type": "shell",
+          "leading_diamond": "<p:comment,transparent> </>"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "right",
+      "segments": [
+        {
+          "background": "p:pill",
+          "foreground": "p:subtext",
+          "style": "plain",
+          "template": " \udb80\udced {{ .CurrentDate | date \"2006-01-02\" }} ",
+          "type": "time"
+        },
+        {
+          "background": "p:pill",
+          "foreground": "p:subtext",
+          "style": "diamond",
+          "template": " \udb80\udd50 {{ .CurrentDate | date \"15:04\" }} ",
+          "type": "time",
+          "leading_diamond": "<p:comment,transparent> </>"
+        },
+        {
+          "foreground": "p:red",
+          "style": "diamond",
+          "template": " \uf0e7",
+          "type": "root"
+        },
+        {
+          "foreground": "p:comment",
+          "style": "diamond",
+          "template": " \ue718 {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }} ",
+          "type": "node"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "p:blue",
+          "leading_diamond": "<p:connector>\u2570\u2500</>",
+          "options": {
+            "folder_separator_icon": " <p:comment>/</> ",
+            "home_icon": "home",
+            "style": "agnoster_full"
+          },
+          "style": "diamond",
+          "template": " \ue5ff {{ .Path }}",
+          "trailing_diamond": "",
+          "type": "path"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "type": "prompt",
+      "alignment": "right",
+      "segments": [
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "p:comment",
+          "template": "{{ .Code }}{{ if ne .Meaning (toString .Code) }} {{ .Meaning }}{{ end }} "
+        },
+        {
+          "foreground": "p:comment",
+          "options": {
+            "style": "dallas",
+            "threshold": 0
+          },
+          "style": "plain",
+          "template": "\udb81\udd1b \udb80\udddd {{ .FormattedMs }}s",
+          "type": "executiontime"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "p:green",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}p:red{{ end }}"
+          ],
+          "options": {
+            "always_enabled": true
+          },
+          "style": "plain",
+          "template": "~ ",
+          "type": "status"
+        }
+      ]
+    }
+  ],
+  "console_title_template": "{{ .Folder }}",
+  "transient_prompt": {
+    "background": "transparent",
+    "foreground": "p:green",
+    "foreground_templates": [
+      "{{ if gt .Code 0 }}p:red{{ end }}"
+    ],
+    "template": "\ue285 "
+  },
+  "version": 4
+}
